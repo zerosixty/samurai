@@ -27,7 +27,7 @@ If you cannot identify the actor or the outcome from the body, the `Test()` is d
 
 - `"UpdateQuote calls produce audit records with matching client quote ids"` — identifier leak (`UpdateQuote`)
   → `"updating a quote writes an audit record"`
-  → `"the audit record links to the originating client quote"`
+  → `"the audit record links to its quote"`
 
 - `"err is not nil"` — assertion phrasing
   → `"rejects request with invalid signature"`
@@ -35,10 +35,10 @@ If you cannot identify the actor or the outcome from the body, the `Test()` is d
 
 - `"returns 409"` — HTTP leak
   → `"rejects duplicate id"`
-  → `"refuses to create a provider that already exists"`
+  → `"refuses to create a duplicate provider"`
 
 - `"with empty slice"` — structure leak
-  → `"returns no matches when the filter is unset"`
+  → `"unset filter finds no matches"`
   → `"borrower has no past loans"`
 
 - `"CreateProvider returns nil"` — identifier leak + assertion phrasing

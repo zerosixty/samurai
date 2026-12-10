@@ -17,7 +17,7 @@ func TestFeature(t *testing.T) {
 
         s.Test("with database", func(ctx context.Context, w samurai.W) {
             db = openDB(ctx)                // 2. ASSIGN inside Test callback
-            w.Cleanup(func() { db.Close() }) // 3. ALWAYS register cleanup for resources
+            w.Cleanup(func() { db.Close() }) // 3. register cleanup for resources
         }, func(s *samurai.Scope) {
             s.Test("create user", func(_ context.Context, w samurai.W) {
                 user := db.CreateUser()             // 4. db visible (parent assigned it)
