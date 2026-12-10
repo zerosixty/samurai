@@ -15,7 +15,7 @@
 | `nil` builder/factory to `Run`/`RunWith` | panic |
 | Builder structure changes between runs | `not found in scope` |
 
-## Wrong Patterns (NEVER do these)
+## Wrong Patterns
 
 ```go
 // WRONG 1: Side effects inline in builder — runs during BOTH discovery AND execution
@@ -23,7 +23,7 @@ s.Test("parent", fn, func(s *samurai.Scope) {
     user := db.CreateUser("test") // BUG: executes twice!
     s.Test("check", func(_ context.Context, w samurai.W) { ... })
 })
-// FIX: move assignment into a Test() callback (see correct usage above)
+// FIX: move assignment into a Test() callback (see api.md)
 
 // WRONG 2: Missing cleanup — resource leak
 s.Test("open db", func(ctx context.Context, w samurai.W) {
